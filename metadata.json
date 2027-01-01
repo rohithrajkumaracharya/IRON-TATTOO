@@ -1,0 +1,6 @@
+{
+  "name": "Iron Raven Tattoo Studio",
+  "description": "Custom tattoos and body piercing studio in Koregaon Park, Pune. Explore selected work, browse the gallery, and request a consultation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

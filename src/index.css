@@ -1,0 +1,463 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
+
+  --color-canvas: #000000;
+  --color-surface: #111112;
+  --color-raised: #1a1a1c;
+  --color-ink: #f2eee8;
+  --color-ink-body: #d9d4cc;
+  --color-ink-secondary: #cfcac2;
+  --color-ink-muted: #9c978f;
+  --color-accent: #8e0b1e;
+  --color-crimson: #c8102e;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #000000;
+  --surface: #111112;
+  --raised: #1a1a1c;
+  --text: #f2eee8;
+  --muted: #9c978f;
+  --body: #d9d4cc;
+  --secondary: #cfcac2;
+  --accent: #8e0b1e;
+  --red: #c8102e;
+  --line: rgb(242 238 232 / 14%);
+  --line-strong: rgb(242 238 232 / 28%);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --menu-ease: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--text);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--text);
+  overflow-x: clip;
+  margin: 0;
+}
+
+/* Multilingual script fonts for the opening curtain */
+.lang-devanagari {
+  font-family: "Noto Sans Devanagari", sans-serif;
+}
+.lang-gujarati {
+  font-family: "Noto Sans Gujarati", sans-serif;
+}
+.lang-tamil {
+  font-family: "Noto Sans Tamil", sans-serif;
+}
+.lang-telugu {
+  font-family: "Noto Sans Telugu", sans-serif;
+}
+
+/* Display heading typography mirroring editorial sans + italic serif contrast */
+.display-heading {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--text);
+}
+
+.display-heading em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Editorial eyebrow */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Hero vertical frame drift */
+@keyframes frame-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -10%, 0);
+  }
+}
+
+.hero-frame-img {
+  height: 114%;
+  width: 100%;
+  object-fit: cover;
+  animation: frame-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-frame-even .hero-frame-img {
+  animation-direction: alternate-reverse;
+}
+
+/* Hero entrance animations */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-google-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-rise {
+  animation: rise 0.9s var(--ease) both;
+}
+
+.hero-rise-delay-1 {
+  animation: rise 0.9s 0.15s var(--ease) both;
+}
+
+.hero-rise-delay-2 {
+  animation: rise 0.9s 0.3s var(--ease) both;
+}
+
+.hero-google-enter {
+  animation: hero-google-fade 0.65s 0.38s var(--ease) both;
+}
+
+.intro-paused .hero-rise,
+.intro-paused .hero-rise-delay-1,
+.intro-paused .hero-rise-delay-2,
+.intro-paused .hero-google-enter {
+  animation-play-state: paused;
+}
+
+/* Scroll cue hairline pulse */
+@keyframes cue {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scaleX(0.55);
+  }
+}
+
+.scroll-cue-line {
+  transform-origin: left center;
+  animation: cue 2s ease-in-out infinite;
+}
+
+/* Infinite dual-row portfolio marquee */
+@keyframes tattoo-gallery-loop {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.work-track {
+  display: flex;
+  width: max-content;
+  animation: tattoo-gallery-loop var(--row-duration, 44s) linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.work-track-reverse {
+  animation-direction: reverse;
+}
+
+.work-running .work-track {
+  animation-play-state: running;
+}
+
+.work-running .work-gallery:hover .work-track,
+.work-running .work-gallery:focus-within .work-track {
+  animation-play-state: paused;
+}
+
+/* Intro curtain transitions */
+@keyframes intro-word-flash {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.intro-word-active {
+  animation: intro-word-flash 480ms var(--ease) both;
+}
+
+@keyframes intro-signature-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro-signature-active {
+  animation: intro-signature-in 420ms var(--ease) both;
+}
+
+.intro-curtain-wipe {
+  transform: translate3d(0, -100%, 0);
+  transition: transform 590ms var(--menu-ease);
+}
+
+/* Fullscreen mobile menu */
+@keyframes menu-in {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes menu-out {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+.menu-slide-in {
+  animation: menu-in 0.55s var(--menu-ease) both;
+}
+
+.menu-slide-out {
+  animation: menu-out 0.45s var(--menu-ease) both;
+}
+
+/* Slide-over consultation drawer */
+@keyframes drawer-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.drawer-slide-in {
+  animation: drawer-in 0.42s var(--ease) both;
+}
+
+@keyframes enquiry-step-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.enquiry-step-enter {
+  animation: enquiry-step-in 0.25s var(--ease) both;
+}
+
+/* Backdrop & modal fade */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.24s ease-out both;
+}
+
+/* WhatsApp dock glow */
+@keyframes whatsapp-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 9px 1px rgb(37 211 102 / 30%);
+  }
+  50% {
+    box-shadow: 0 0 18px 5px rgb(37 211 102 / 55%);
+  }
+}
+
+.whatsapp-glow {
+  animation: whatsapp-glow 2.8s ease-in-out infinite;
+}
+
+/* Scroll-triggered reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Pill action buttons matching reference */
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.75rem 1.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--text);
+  background-color: var(--text);
+  color: var(--canvas);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s var(--ease);
+}
+
+.btn-solid:hover {
+  background-color: var(--red);
+  border-color: var(--red);
+  color: var(--text);
+}
+
+.btn-solid:active {
+  transform: scale(0.985);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.75rem 1.65rem;
+  border-radius: 9999px;
+  border: 1px solid var(--text);
+  background-color: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s var(--ease);
+}
+
+.btn-outline:hover {
+  background-color: var(--text);
+  color: var(--canvas);
+}
+
+.btn-outline:active {
+  transform: scale(0.985);
+}
+
+/* Underlined editorial text link */
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--line-strong);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.editorial-link:hover {
+  color: var(--red);
+  text-decoration-color: var(--red);
+}
+
+/* Container width matching reference shell */
+.studio-shell {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3.8vw, 56px);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-frame-img,
+  .hero-rise,
+  .hero-rise-delay-1,
+  .hero-rise-delay-2,
+  .hero-google-enter,
+  .scroll-cue-line,
+  .work-track,
+  .intro-word-active,
+  .intro-signature-active,
+  .menu-slide-in,
+  .menu-slide-out,
+  .drawer-slide-in,
+  .enquiry-step-enter,
+  .whatsapp-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
